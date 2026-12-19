@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unit 2: Bar Graphs — Choice Quiz (Easy to Difficult) | IMPROVE CLASS</title>
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --ok: #16a34a;
+      --ok-bg: #dcfce7;
+      --err: #dc2626;
+      --err-bg: #fee2e2;
+      --border: #cbd5e1;
+      --easy: #059669;
+      --easy-bg: #d1fae5;
+      --med: #d97706;
+      --med-bg: #fef3c7;
+      --hard: #dc2626;
+      --hard-bg: #fee2e2;
+    }
+    * { box-sizing: border-box; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding: 16px; }
+    .container { max-width: 860px; margin: 0 auto; }
+
+    header {
+      background: linear-gradient(135deg, #1e3a8a, #2563eb);
+      color: #fff;
+      padding: 22px 24px;
+      border-radius: 16px;
+      margin-bottom: 18px;
+      box-shadow: 0 6px 18px rgba(30, 58, 138, 0.22);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    header h1 { margin: 0; font-size: 1.4rem; letter-spacing: 0.2px; }
+    header .sub { font-size: 0.9rem; opacity: 0.92; margin-top: 4px; }
+    .badge {
+      background: rgba(255,255,255,0.2);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 2px 12px rgba(15, 23, 42, 0.06);
+      margin-bottom: 16px;
+    }
+
+    .top-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .level-pill {
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+    .level-easy { background: var(--easy-bg); color: var(--easy); }
+    .level-medium { background: var(--med-bg); color: var(--med); }
+    .level-difficult { background: var(--hard-bg); color: var(--hard); }
+
+    .progress-wrap {
+      font-size: 0.9rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .progress-bar {
+      height: 9px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    .graph-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 18px;
+      text-align: center;
+      overflow-x: auto;
+    }
+    .q-title {
+      font-size: 1.12rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+      line-height: 1.5;
+    }
+    .options { display: grid; gap: 10px; }
+    .option-btn {
+      text-align: left;
+      padding: 13px 16px;
+      border: 2px solid var(--border);
+      background: #fff;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.98rem;
+      color: var(--text);
+      transition: all 0.15s ease;
+    }
+    .option-btn:hover:not(:disabled) { border-color: var(--primary); background: #eff6ff; }
+    .option-btn.correct { border-color: var(--ok); background: var(--ok-bg); color: #14532d; font-weight: 700; }
+    .option-btn.wrong { border-color: var(--err); background: var(--err-bg); color: #7f1d1d; font-weight: 700; }
+    .option-btn:disabled { cursor: not-allowed; }
+
+    .explanation {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      line-height: 1.55;
+      display: none;
+    }
+    .explanation.show { display: block; }
+    .explanation.ok { background: var(--ok-bg); border-left: 5px solid var(--ok); color: #14532d; }
+    .explanation.err { background: var(--err-bg); border-left: 5px solid var(--err); color: #7f1d1d; }
+
+    .actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 18px;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      border: none;
+      padding: 11px 20px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-secondary { background: #e2e8f0; color: #0f172a; }
+    .btn-secondary:hover { background: #cbd5e1; }
+    .hidden { display: none !important; }
+
+    .intro-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin: 18px 0 22px;
+    }
+    .intro-box {
+      padding: 14px;
+      border-radius: 12px;
+      border: 1px solid #e2e8f0;
+      background: #f8fafc;
+      text-align: center;
+    }
+    .score-big { font-size: 2.8rem; font-weight: 800; color: var(--primary); margin: 10px 0; }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-top: 20px;
+      padding: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>IMPROVE CLASS — Unit 2: Bar Graphs</h1>
+        <div class="sub">Interactive Multiple Choice Quiz • Easy to Difficult</div>
+      </div>
+      <div class="badge" id="scoreBadge">Score: 0 / 20</div>
+    </header>
+
+    <!-- Landing / Start Screen -->
+    <div id="startCard" class="card" style="text-align:center;">
+      <h2 style="margin-top:0;">Ready to Start?</h2>
+      <p style="color:var(--muted); max-width:560px; margin:0 auto;">
+        This quiz contains <strong>20 multiple choice questions</strong> ordered from <strong>Easy</strong> to <strong>Difficult</strong>.
+        No answers are pre-marked, and every restart shuffles the options and questions within each level.
+      </p>
+      <div class="intro-grid">
+        <div class="intro-box">
+          <div class="level-pill level-easy">Easy</div>
+          <p style="margin:8px 0 0; font-size:0.9rem; color:var(--muted);">7 Questions<br>Reading values from bar graphs</p>
+        </div>
+        <div class="intro-box">
+          <div class="level-pill level-medium">Medium</div>
+          <p style="margin:8px 0 0; font-size:0.9rem; color:var(--muted);">7 Questions<br>Comparing, adding & subtracting</p>
+        </div>
+        <div class="intro-box">
+          <div class="level-pill level-difficult">Difficult</div>
+          <p style="margin:8px 0 0; font-size:0.9rem; color:var(--muted);">6 Questions<br>Multi-step, twice as many & analysis</p>
+        </div>
+      </div>
+      <button class="btn btn-primary" onclick="startQuiz()">Start Quiz</button>
+    </div>
+
+    <!-- Active Quiz Card -->
+    <div id="quizCard" class="card hidden">
+      <div class="top-meta">
+        <span class="progress-wrap" id="progressText">Question 1 of 20</span>
+        <span class="level-pill level-easy" id="levelBadge">Easy</span>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+
+      <div class="graph-box" id="graphBox"></div>
+      <div class="q-title" id="questionText"></div>
+      <div class="options" id="optionsBox"></div>
+      <div class="explanation" id="explanationBox"></div>
+
+      <div class="actions">
+        <button class="btn btn-secondary" onclick="startQuiz()">Restart & Shuffle</button>
+        <button class="btn btn-primary hidden" id="nextBtn" onclick="nextQuestion()">Next Question</button>
+      </div>
+    </div>
+
+    <!-- Result Card -->
+    <div id="resultCard" class="card hidden" style="text-align:center;">
+      <h2 style="margin-top:0;">Quiz Completed!</h2>
+      <div class="score-big" id="finalScore">0 / 20</div>
+      <p id="resultMsg" style="color:var(--muted); margin-bottom:20px;"></p>
+      <button class="btn btn-primary" onclick="startQuiz()">Restart Quiz (Easy to Difficult)</button>
+    </div>
+
+    <footer>Maked by <strong>Sujato Andika Nanda</strong> • IMPROVE CLASS</footer>
+  </div>
+
+<script>
+const GRAPHS = {
+  visitors: `
+    <svg width="460" height="225" viewBox="0 0 460 225">
+      <text x="230" y="20" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">Visitors to the Library on a Monday Afternoon</text>
+      <line x1="60" y1="190" x2="420" y2="190" stroke="#334155" stroke-width="1.5"/>
+      <line x1="60" y1="190" x2="60" y2="35" stroke="#334155" stroke-width="1.5"/>
+      ${[0,10,20,30,40,50,60,70,80,90,100].map(v => {
+        const y = 190 - v * 1.5;
+        return `<line x1="60" y1="${y}" x2="420" y2="${y}" stroke="#e2e8f0" stroke-width="1"/>
+                <text x="52" y="${y+4}" text-anchor="end" font-size="10" fill="#475569">${v}</text>`;
+      }).join('')}
+      <rect x="90" y="${190-65*1.5}" width="50" height="${65*1.5}" fill="#3b82f6"/>
+      <rect x="175" y="${190-70*1.5}" width="50" height="${70*1.5}" fill="#60a5fa"/>
+      <rect x="260" y="${190-95*1.5}" width="50" height="${95*1.5}" fill="#1d4ed8"/>
+      <rect x="345" y="${190-70*1.5}" width="50" height="${70*1.5}" fill="#93c5fd"/>
+      <text x="115" y="208" text-anchor="middle" font-size="11" fill="#0f172a">Men</text>
+      <text x="200" y="208" text-anchor="middle" font-size="11" fill="#0f172a">Women</text>
+      <text x="285" y="208" text-anchor="middle" font-size="11" fill="#0f172a">Boys</text>
+      <text x="370" y="208" text-anchor="middle" font-size="11" fill="#0f172a">Girls</text>
+    </svg>`,
+  shelves: `
+    <svg width="460" height="215" viewBox="0 0 460 215">
+      <text x="230" y="20" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">Books on Four Shelves</text>
+      <line x1="70" y1="40" x2="70" y2="180" stroke="#334155" stroke-width="1.5"/>
+      <line x1="70" y1="180" x2="410" y2="180" stroke="#334155" stroke-width="1.5"/>
+      ${[0,10,20,30,40,50,60,70,80].map(v => {
+        const x = 70 + v * 4;
+        return `<line x1="${x}" y1="40" x2="${x}" y2="180" stroke="#e2e8f0" stroke-width="1"/>
+                <text x="${x}" y="196" text-anchor="middle" font-size="10" fill="#475569">${v}</text>`;
+      }).join('')}
+      <rect x="70" y="50" width="${50*4}" height="24" fill="#2563eb"/><text x="58" y="66" text-anchor="end" font-size="11">D</text>
+      <rect x="70" y="84" width="${75*4}" height="24" fill="#1d4ed8"/><text x="58" y="100" text-anchor="end" font-size="11">C</text>
+      <rect x="70" y="118" width="${60*4}" height="24" fill="#3b82f6"/><text x="58" y="134" text-anchor="end" font-size="11">B</text>
+      <rect x="70" y="152" width="${30*4}" height="24" fill="#60a5fa"/><text x="58" y="168" text-anchor="end" font-size="11">A</text>
+    </svg>`,
+  schoolLibrary: `
+    <svg width="460" height="225" viewBox="0 0 460 225">
+      <text x="230" y="20" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">Pupils Who Visited the School Library</text>
+      <line x1="60" y1="190" x2="430" y2="190" stroke="#334155" stroke-width="1.5"/>
+      <line x1="60" y1="190" x2="60" y2="35" stroke="#334155" stroke-width="1.5"/>
+      ${[0,10,20,30,40,50,60,70,80,90,100].map(v => {
+        const y = 190 - v * 1.5;
+        return `<line x1="60" y1="${y}" x2="430" y2="${y}" stroke="#e2e8f0" stroke-width="1"/>
+                <text x="52" y="${y+4}" text-anchor="end" font-size="10" fill="#475569">${v}</text>`;
+      }).join('')}
+      <rect x="76" y="${190-30*1.5}" width="38" height="${30*1.5}" fill="#60a5fa"/>
+      <rect x="136" y="${190-80*1.5}" width="38" height="${80*1.5}" fill="#2563eb"/>
+      <rect x="196" y="${190-70*1.5}" width="38" height="${70*1.5}" fill="#3b82f6"/>
+      <rect x="256" y="${190-95*1.5}" width="38" height="${95*1.5}" fill="#1d4ed8"/>
+      <rect x="316" y="${190-50*1.5}" width="38" height="${50*1.5}" fill="#3b82f6"/>
+      <rect x="376" y="${190-25*1.5}" width="38" height="${25*1.5}" fill="#93c5fd"/>
+      <text x="95" y="208" text-anchor="middle" font-size="11">P1</text>
+      <text x="155" y="208" text-anchor="middle" font-size="11">P2</text>
+      <text x="215" y="208" text-anchor="middle" font-size="11">P3</text>
+      <text x="275" y="208" text-anchor="middle" font-size="11">P4</text>
+      <text x="335" y="208" text-anchor="middle" font-size="11">P5</text>
+      <text x="395" y="208" text-anchor="middle" font-size="11">P6</text>
+    </svg>`,
+  goldCoins: `
+    <svg width="460" height="225" viewBox="0 0 460 225">
+      <text x="230" y="20" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">Number of Gold Coins Jack Found</text>
+      <line x1="60" y1="190" x2="420" y2="190" stroke="#334155" stroke-width="1.5"/>
+      <line x1="60" y1="190" x2="60" y2="35" stroke="#334155" stroke-width="1.5"/>
+      ${[0,100,200,300,400,500].map(v => {
+        const y = 190 - v * 0.3;
+        return `<line x1="60" y1="${y}" x2="420" y2="${y}" stroke="#e2e8f0" stroke-width="1"/>
+                <text x="52" y="${y+4}" text-anchor="end" font-size="10" fill="#475569">${v}</text>`;
+      }).join('')}
+      <rect x="82" y="${190-250*0.3}" width="44" height="${250*0.3}" fill="#f59e0b"/>
+      <rect x="150" y="${190-400*0.3}" width="44" height="${400*0.3}" fill="#d97706"/>
+      <rect x="218" y="${190-400*0.3}" width="44" height="${400*0.3}" fill="#f59e0b"/>
+      <rect x="286" y="${190-200*0.3}" width="44" height="${200*0.3}" fill="#fbbf24"/>
+      <rect x="354" y="${190-450*0.3}" width="44" height="${450*0.3}" fill="#b45309"/>
+      <text x="104" y="208" text-anchor="middle" font-size="11">Day 1</text>
+      <text x="172" y="208" text-anchor="middle" font-size="11">Day 2</text>
+      <text x="240" y="208" text-anchor="middle" font-size="11">Day 3</text>
+      <text x="308" y="208" text-anchor="middle" font-size="11">Day 4</text>
+      <text x="376" y="208" text-anchor="middle" font-size="11">Day 5</text>
+    </svg>`,
+  storybooks: `
+    <div style="font-size:13px; text-align:left; max-width:420px; margin:0 auto;">
+      <div style="font-weight:bold; text-align:center; margin-bottom:6px;">Picture Graph: Each book icon = 2 storybooks</div>
+      <table style="width:100%; border-collapse:collapse; background:#fff;">
+        <tr><td style="border:1px solid #cbd5e1; padding:5px 8px; font-weight:600;">David</td><td style="border:1px solid #cbd5e1; padding:5px 8px;">4 icons</td></tr>
+        <tr><td style="border:1px solid #cbd5e1; padding:5px 8px; font-weight:600;">Caili</td><td style="border:1px solid #cbd5e1; padding:5px 8px;">2 icons</td></tr>
+        <tr><td style="border:1px solid #cbd5e1; padding:5px 8px; font-weight:600;">Aini</td><td style="border:1px solid #cbd5e1; padding:5px 8px;">5 icons</td></tr>
+        <tr><td style="border:1px solid #cbd5e1; padding:5px 8px; font-weight:600;">Bala</td><td style="border:1px solid #cbd5e1; padding:5px 8px;">3 icons</td></tr>
+      </table>
+      <div style="font-size:12px; color:#475569; margin-top:6px; text-align:center;">Bar graph heights shown left to right: 10, 4, 6, 8</div>
+    </div>`,
+  class3D: `
+    <svg width="460" height="185" viewBox="0 0 460 185">
+      <text x="115" y="18" text-anchor="middle" font-size="11" font-weight="bold">Graph A</text>
+      <line x1="25" y1="150" x2="205" y2="150" stroke="#334155"/>
+      <rect x="40" y="90" width="22" height="60" fill="#ef4444"/>
+      <rect x="70" y="118" width="22" height="32" fill="#94a3b8"/>
+      <rect x="100" y="132" width="22" height="18" fill="#94a3b8"/>
+      <rect x="130" y="138" width="22" height="12" fill="#94a3b8"/>
+      <rect x="160" y="142" width="22" height="8" fill="#94a3b8"/>
+      <text x="51" y="164" font-size="9" text-anchor="middle">0</text><text x="81" y="164" font-size="9" text-anchor="middle">1</text><text x="111" y="164" font-size="9" text-anchor="middle">2</text><text x="141" y="164" font-size="9" text-anchor="middle">3</text><text x="171" y="164" font-size="9" text-anchor="middle">&gt;3</text>
+
+      <text x="345" y="18" text-anchor="middle" font-size="11" font-weight="bold">Graph B</text>
+      <line x1="255" y1="150" x2="435" y2="150" stroke="#334155"/>
+      <rect x="270" y="135" width="22" height="15" fill="#94a3b8"/>
+      <rect x="300" y="85" width="22" height="65" fill="#16a34a"/>
+      <rect x="330" y="115" width="22" height="35" fill="#94a3b8"/>
+      <rect x="360" y="130" width="22" height="20" fill="#94a3b8"/>
+      <rect x="390" y="138" width="22" height="12" fill="#94a3b8"/>
+      <text x="281" y="164" font-size="9" text-anchor="middle">0</text><text x="311" y="164" font-size="9" text-anchor="middle">1</text><text x="341" y="164" font-size="9" text-anchor="middle">2</text><text x="371" y="164" font-size="9" text-anchor="middle">3</text><text x="401" y="164" font-size="9" text-anchor="middle">&gt;3</text>
+    </svg>`
+};
+
+// Questions grouped by difficulty: Easy -> Medium -> Difficult
+const EASY = [
+  { level: "Easy", graph: "visitors", q: "How many women visited the library?", options: ["70", "65", "95", "60"], answer: "70", exp: "The bar for Women aligns directly with 70 on the vertical scale." },
+  { level: "Easy", graph: "visitors", q: "Most of the visitors to the library were ______.", options: ["Boys", "Girls", "Women", "Men"], answer: "Boys", exp: "The tallest bar is Boys with 95 visitors." },
+  { level: "Easy", graph: "shelves", q: "How many books are there on Shelf D?", options: ["50", "60", "75", "30"], answer: "50", exp: "The horizontal bar for Shelf D ends at 50 books." },
+  { level: "Easy", graph: "shelves", q: "On which shelf are there 60 books?", options: ["Shelf B", "Shelf A", "Shelf C", "Shelf D"], answer: "Shelf B", exp: "Follow 60 on the horizontal axis upwards; it matches Shelf B." },
+  { level: "Easy", graph: "shelves", q: "Which shelf has the least number of books?", options: ["Shelf A", "Shelf B", "Shelf C", "Shelf D"], answer: "Shelf A", exp: "The shortest bar is Shelf A with 30 books." },
+  { level: "Easy", graph: "schoolLibrary", q: "How many P1 pupils visited the library?", options: ["30", "25", "50", "40"], answer: "30", exp: "The bar for P1 stops at 30." },
+  { level: "Easy", graph: "goldCoins", q: "On which day did Jack find the least number of gold coins?", options: ["Day 4", "Day 1", "Day 2", "Day 5"], answer: "Day 4", exp: "The shortest bar is Day 4 with 200 gold coins." }
+];
+
+const MEDIUM = [
+  { level: "Medium", graph: "visitors", q: "How many boys visited the library?", options: ["95", "90", "70", "100"], answer: "95", exp: "The bar for Boys is halfway between 90 and 100, which is 95." },
+  { level: "Medium", graph: "visitors", q: "How many more boys than women visited the library?", options: ["25", "165", "30", "15"], answer: "25", exp: "Subtract: 95 (boys) - 70 (women) = 25." },
+  { level: "Medium", graph: "visitors", q: "How many children (boys and girls) visited the library?", options: ["165", "95", "70", "135"], answer: "165", exp: "Add boys and girls together: 95 + 70 = 165 children." },
+  { level: "Medium", graph: "schoolLibrary", q: "How many P4 pupils visited the library?", options: ["95", "90", "80", "70"], answer: "95", exp: "The bar for P4 is halfway between 90 and 100, which is 95." },
+  { level: "Medium", graph: "schoolLibrary", q: "Did more P2 or P3 pupils visit the library? How many more?", options: ["P2, 10 more", "P3, 10 more", "P2, 20 more", "P3, 20 more"], answer: "P2, 10 more", exp: "P2 has 80 pupils and P3 has 70 pupils. 80 - 70 = 10 more in P2." },
+  { level: "Medium", graph: "goldCoins", q: "How many gold coins did Jack find on Day 1?", options: ["250", "200", "300", "150"], answer: "250", exp: "Day 1 is halfway between 200 and 300, which is 250 gold coins." },
+  { level: "Medium", graph: "shelves", q: "Are there more books on Shelf C or Shelf D? How many more?", options: ["Shelf C, 25 more", "Shelf D, 25 more", "Shelf C, 15 more", "Shelf C, 30 more"], answer: "Shelf C, 25 more", exp: "Shelf C (75) - Shelf D (50) = 25 more books on Shelf C." }
+];
+
+const DIFFICULT = [
+  { level: "Difficult", graph: "shelves", q: "On which shelf are there twice as many books as on Shelf A?", options: ["Shelf B", "Shelf C", "Shelf D", "Shelf A"], answer: "Shelf B", exp: "Shelf A has 30 books. Twice as many is 30 × 2 = 60 books, which is Shelf B." },
+  { level: "Difficult", graph: "schoolLibrary", q: "Which level had 20 fewer pupils than the P3 level?", options: ["P5", "P1", "P6", "P4"], answer: "P5", exp: "P3 has 70 pupils. 70 - 20 = 50 pupils, which matches P5." },
+  { level: "Difficult", graph: "goldCoins", q: "Did Jack find fewer gold coins on Day 1 or Day 2? How many fewer?", options: ["Day 1, 150 fewer", "Day 2, 150 fewer", "Day 1, 100 fewer", "Day 2, 50 fewer"], answer: "Day 1, 150 fewer", exp: "Day 2 (400) - Day 1 (250) = 150 fewer coins on Day 1." },
+  { level: "Difficult", graph: "goldCoins", q: "On which days did Jack find twice as many gold coins as on Day 4?", options: ["Day 2 and Day 3", "Day 1 and Day 5", "Day 5 only", "Day 1 and Day 3"], answer: "Day 2 and Day 3", exp: "Day 4 has 200 coins. Twice as many is 200 × 2 = 400 coins, which happened on Day 2 and Day 3." },
+  { level: "Difficult", graph: "storybooks", q: "Which order of names matches the bar heights 10, 4, 6, 8 from left to right?", options: ["Aini, Caili, Bala, David", "David, Caili, Aini, Bala", "Aini, Bala, Caili, David", "Caili, Bala, David, Aini"], answer: "Aini, Caili, Bala, David", exp: "Each icon = 2 books: Aini = 10, Caili = 4, Bala = 6, David = 8. Order: Aini, Caili, Bala, David." },
+  { level: "Difficult", graph: "class3D", q: "Which graph represents Class 3D if most pupils read at least 1 book a week?", options: ["Graph B", "Graph A", "Both graphs", "Neither graph"], answer: "Graph B", exp: "In Graph B, most pupils read 1 or more books (the bar for 0 books is small). In Graph A, 0 books is the tallest bar." }
+];
+
+let quizList = [];
+let idx = 0;
+let score = 0;
+
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function startQuiz() {
+  // Shuffle inside each tier so difficulty always progresses Easy -> Medium -> Difficult
+  quizList = [...shuffle(EASY), ...shuffle(MEDIUM), ...shuffle(DIFFICULT)];
+  idx = 0;
+  score = 0;
+  document.getElementById('startCard').classList.add('hidden');
+  document.getElementById('resultCard').classList.add('hidden');
+  document.getElementById('quizCard').classList.remove('hidden');
+  updateScore();
+  renderQuestion();
+}
+
+function updateScore() {
+  document.getElementById('scoreBadge').textContent = `Score: ${score} / ${quizList.length}`;
+}
+
+function renderQuestion() {
+  const q = quizList[idx];
+  document.getElementById('progressText').textContent = `Question ${idx + 1} of ${quizList.length}`;
+  document.getElementById('progressFill').style.width = `${((idx + 1) / quizList.length) * 100}%`;
+
+  const badge = document.getElementById('levelBadge');
+  badge.textContent = q.level;
+  badge.className = 'level-pill ' + (q.level === 'Easy' ? 'level-easy' : q.level === 'Medium' ? 'level-medium' : 'level-difficult');
+
+  document.getElementById('graphBox').innerHTML = GRAPHS[q.graph];
+  document.getElementById('questionText').textContent = q.q;
+
+  const optsBox = document.getElementById('optionsBox');
+  optsBox.innerHTML = '';
+  shuffle(q.options).forEach(opt => {
+    const btn = document.createElement('button');
+    btn.className = 'option-btn';
+    btn.textContent = opt;
+    btn.onclick = () => selectAnswer(btn, opt, q);
+    optsBox.appendChild(btn);
+  });
+
+  const expBox = document.getElementById('explanationBox');
+  expBox.className = 'explanation';
+  expBox.innerHTML = '';
+  document.getElementById('nextBtn').classList.add('hidden');
+}
+
+function selectAnswer(btn, chosen, q) {
+  const allBtns = document.querySelectorAll('.option-btn');
+  allBtns.forEach(b => b.disabled = true);
+
+  const expBox = document.getElementById('explanationBox');
+  if (chosen === q.answer) {
+    score++;
+    btn.classList.add('correct');
+    expBox.className = 'explanation show ok';
+    expBox.innerHTML = `<strong>Correct!</strong> ${q.exp}`;
+  } else {
+    btn.classList.add('wrong');
+    allBtns.forEach(b => {
+      if (b.textContent === q.answer) b.classList.add('correct');
+    });
+    expBox.className = 'explanation show err';
+    expBox.innerHTML = `<strong>Incorrect.</strong> Correct answer: <strong>${q.answer}</strong>. ${q.exp}`;
+  }
+
+  updateScore();
+  const nextBtn = document.getElementById('nextBtn');
+  nextBtn.classList.remove('hidden');
+  nextBtn.textContent = (idx + 1 === quizList.length) ? 'View Final Score' : 'Next Question';
+}
+
+function nextQuestion() {
+  idx++;
+  if (idx < quizList.length) {
+    renderQuestion();
+  } else {
+    document.getElementById('quizCard').classList.add('hidden');
+    document.getElementById('resultCard').classList.remove('hidden');
+    document.getElementById('finalScore').textContent = `${score} / ${quizList.length}`;
+    const pct = Math.round((score / quizList.length) * 100);
+    document.getElementById('resultMsg').textContent = pct >= 80
+      ? `Great job! You scored ${pct}% across Easy, Medium, and Difficult levels.`
+      : `You scored ${pct}%. Click Restart to practice again with randomized questions.`;
+  }
+}
+</script>
+</body>
+</html>
